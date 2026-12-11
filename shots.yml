@@ -46,3 +46,33 @@
   width: 400
   quality: 10
   wait: 2000
+- url: https://eye.fanqidi.com
+  output: eye.png
+  height: 400
+  width: 400
+  quality: 10
+  wait: 2000  
+- url: https://cv.fanqidi.com
+  output: cv.png
+  height: 400
+  width: 400
+  quality: 10
+  wait: 2000
+- url: https://mail.fanqidi.com
+  output: mail.png
+  height: 400
+  width: 400
+  quality: 10
+  wait: 2000
+- url: https://1002.fanqidi.com
+  output: 1002.png
+  height: 400
+  width: 400
+  quality: 10
+  wait: 2000
+- url: https://api.fanqidi.com
+  output: api.png
+  height: 400
+  width: 400
+  quality: 10
+  wait: 2000
