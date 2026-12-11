@@ -1,3 +1,9 @@
+# One entry per screenshot. Sites are captured independently: if one is
+# down or serving an error page, that image is skipped (the previous PNG
+# is kept) and the rest still update.
+#
+# Commented-out entries below are deliberately disabled - the PNG stays in
+# the repo and in git history, it is simply no longer re-captured.
 - url: https://www.fanqidi.com/
   output: www.png
   height: 400
@@ -22,12 +28,12 @@
   width: 400
   quality: 10
   wait: 1000
-- url: https://files.fanqidi.com/
-  output: files.png
-  height: 400
-  width: 400
-  quality: 10
-  wait: 1000
+# - url: https://files.fanqidi.com/
+#   output: files.png
+#   height: 400
+#   width: 400
+#   quality: 10
+#   wait: 1000
 - url: https://www.fanqidi.com/slides
   output: slides.png
   height: 400
@@ -40,18 +46,18 @@
   width: 400
   quality: 10
   wait: 2000
-- url: https://www.fanqidi.com/nginxconfig.io/
-  output: nginxconfig.png
-  height: 400
-  width: 400
-  quality: 10
-  wait: 2000
+# - url: https://www.fanqidi.com/nginxconfig.io/
+#   output: nginxconfig.png
+#   height: 400
+#   width: 400
+#   quality: 10
+#   wait: 2000
 - url: https://eye.fanqidi.com
   output: eye.png
   height: 400
   width: 400
   quality: 10
-  wait: 2000  
+  wait: 2000
 - url: https://cv.fanqidi.com
   output: cv.png
   height: 400

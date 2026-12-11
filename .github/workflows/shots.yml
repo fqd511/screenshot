@@ -4,17 +4,23 @@ on:
   push:
   workflow_dispatch:
 
+concurrency:
+  group: shots-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   shot-scraper:
     runs-on: ubuntu-latest
     if: ${{ github.repository != 'simonw/shot-scraper-template' }}
+    permissions:
+      contents: write
     steps:
-    - uses: actions/checkout@v2
-    - name: Set up Python 3.10
-      uses: actions/setup-python@v2
+    - uses: actions/checkout@v7
+    - name: Set up Python
+      uses: actions/setup-python@v7
       with:
-        python-version: "3.10"
-    - uses: actions/cache@v4
+        python-version: "3.12"
+    - uses: actions/cache@v6
       name: Configure pip caching
       with:
         path: ~/.cache/pip
@@ -22,17 +28,18 @@ jobs:
         restore-keys: |
           ${{ runner.os }}-pip-
     - name: Cache Playwright browsers
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: ~/.cache/ms-playwright/
-        key: ${{ runner.os }}-browsers
+        key: ${{ runner.os }}-browsers-v2
     - name: Install dependencies
       run: |
+        python -m pip install --upgrade pip
         pip install -r requirements.txt
     - name: Install Playwright dependencies
       run: |
         shot-scraper install
-    - uses: actions/github-script@v6
+    - uses: actions/github-script@v9
       name: Create shots.yml if missing on first run
       with:
         script: |
@@ -48,18 +55,7 @@ jobs:
               fs.writeFileSync('shots.yml', line + '\n');
           }
     - name: Take shots
-      run: |
-        for attempt in 1 2 3; do
-          if shot-scraper multi shots.yml; then
-            exit 0
-          fi
-          if [ "$attempt" -lt 3 ]; then
-            echo "Screenshot capture failed (attempt $attempt/3); retrying in 10 seconds"
-            sleep 10
-          fi
-        done
-        echo "Screenshot capture failed after 3 attempts"
-        exit 1
+      run: python scripts/take_shots.py
     - name: Commit and push
       run: |-
         git config user.name "Automated"
