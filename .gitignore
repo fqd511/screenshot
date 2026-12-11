@@ -1,0 +1,4 @@
+.alma-snapshots
+__pycache__/
+*.pyc
+*.png.new
