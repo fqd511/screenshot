@@ -49,7 +49,17 @@ jobs:
           }
     - name: Take shots
       run: |
-        shot-scraper multi shots.yml
+        for attempt in 1 2 3; do
+          if shot-scraper multi shots.yml; then
+            exit 0
+          fi
+          if [ "$attempt" -lt 3 ]; then
+            echo "Screenshot capture failed (attempt $attempt/3); retrying in 10 seconds"
+            sleep 10
+          fi
+        done
+        echo "Screenshot capture failed after 3 attempts"
+        exit 1
     - name: Commit and push
       run: |-
         git config user.name "Automated"
